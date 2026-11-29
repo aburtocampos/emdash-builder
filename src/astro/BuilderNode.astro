@@ -1,0 +1,18 @@
+---
+interface Props { node: any; }
+const { node } = Astro.props;
+const Tag = ["p", "span", "h1", "h2", "h3", "h4", "h5", "h6"].includes(node.tag) ? node.tag : "p";
+const cssVars = (styles: any = {}) => Object.fromEntries(Object.entries(styles).map(([key, value]) => [`--eb-${key.replace(/[A-Z]/g, m => `-${m.toLowerCase()}`)}`, value]));
+const style = { ...cssVars(node.styles?.mobile), ...Object.fromEntries(Object.entries(cssVars(node.styles?.tablet)).map(([k,v]) => [k.replace("--eb-", "--eb-tablet-"), v])), ...Object.fromEntries(Object.entries(cssVars(node.styles?.desktop)).map(([k,v]) => [k.replace("--eb-", "--eb-desktop-"), v])) };
+const classes = ["eb-node", `eb-${node.type}`, node.type === "container" && `eb-layout-${node.layout || "block"}`, node.className];
+---
+{node.type === "container" ? (
+  <div class:list={classes} style={style}>{(node.children || []).map((child: any) => <Astro.self node={child} />)}</div>
+) : node.type === "text" ? (
+  <Tag class:list={classes} style={style}>{node.content}</Tag>
+) : node.type === "image" ? (
+  node.src && <img class:list={classes} style={style} src={node.src} alt={node.alt || ""} loading="lazy" decoding="async" />
+) : node.type === "video" ? (
+  node.src && <video class:list={classes} style={style} src={node.src} title={node.title || "Video"} controls preload="metadata" />
+) : null}
+

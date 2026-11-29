@@ -1,0 +1,38 @@
+{
+  "name": "@aburto/emdash-builder",
+  "version": "0.1.0",
+  "description": "Constructor visual ligero y responsivo para EmDash CMS y Astro.",
+  "type": "module",
+  "license": "MIT",
+  "author": "aburto.dev",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./admin": "./src/admin.js",
+    "./astro": "./src/astro/Builder.astro",
+    "./styles.css": "./src/astro/styles.css",
+    "./core": "./src/builder/core.js"
+  },
+  "files": ["src", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test",
+    "pack:install": "npm pack --pack-destination release"
+  },
+  "peerDependencies": {
+    "astro": ">=5",
+    "emdash": ">=0.39",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "astro": { "optional": true },
+    "emdash": { "optional": true },
+    "react-dom": { "optional": true }
+  },
+  "engines": { "node": ">=20" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aburtocampos/emdash-builder.git"
+  }
+}
+

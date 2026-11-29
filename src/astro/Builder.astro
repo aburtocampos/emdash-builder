@@ -1,0 +1,12 @@
+---
+import BuilderNode from "./BuilderNode.astro";
+import "./styles.css";
+
+interface Props { template: any; class?: string; }
+const { template, class: className = "" } = Astro.props;
+if (!template?.root) throw new TypeError("EmDash Builder necesita una plantilla con root.");
+---
+<div class:list={["emdash-builder", `emdash-template-${template.type || "page"}`, className]} data-template-id={template.id}>
+  <BuilderNode node={template.root} />
+</div>
+
